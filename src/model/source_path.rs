@@ -54,8 +54,15 @@ impl SourcePath {
             .components()
         {
             current.push(component);
-            if current.symlink_metadata()?.is_symlink() {
-                return Err(SourcePathError::IsOrInsideSymlink);
+            match current.symlink_metadata() {
+                Ok(metadata) if metadata.is_symlink() => {
+                    return Err(SourcePathError::IsOrInsideSymlink);
+                }
+                Ok(_) => {}
+                Err(error) if error.kind() == io::ErrorKind::NotFound => {
+                    return Err(SourcePathError::DoesNotExist);
+                }
+                Err(error) => return Err(error.into()),
             }
         }
 
