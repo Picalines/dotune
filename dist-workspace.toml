@@ -1,0 +1,22 @@
+[workspace]
+members = ["cargo:."]
+
+[dist]
+cargo-dist-version = "0.34.0"
+ci = ["github"]
+dispatch-releases = true
+tag-namespace = "dist"
+pr-run-mode = "skip"
+installers = []
+unix-archive = ".tar.gz"
+targets = [
+  "aarch64-apple-darwin",
+  "x86_64-apple-darwin",
+  "aarch64-unknown-linux-musl",
+  "x86_64-unknown-linux-musl",
+  "aarch64-pc-windows-msvc",
+  "x86_64-pc-windows-msvc",
+]
+
+[dist.github-custom-runners]
+aarch64-pc-windows-msvc = "windows-11-arm"

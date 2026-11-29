@@ -1,9 +1,6 @@
 [tools]
 rust = { version = "1.98", components = ["clippy", "rustfmt"] }
-
-[tasks.publish]
-depends = "lint"
-run = "cargo publish"
+cargo-dist = "0.34.0"
 
 [tasks.verify]
 alias = "v"
@@ -21,11 +18,21 @@ depends = "lint:*"
 alias = "f"
 run = "cargo fmt"
 
+[tasks."deploy:cargo"]
+depends = "lint"
+run = "cargo publish"
+
+[tasks."deploy:dist-generate"]
+run = "dist generate --mode=ci"
+
 [tasks."lint:fmt"]
 run = "cargo fmt --check"
 
 [tasks."lint:clippy"]
 run = "cargo clippy"
+
+[tasks."lint:dist"]
+run = "dist generate --check --mode=ci"
 
 [tasks."dev:build"]
 run = "cargo build"

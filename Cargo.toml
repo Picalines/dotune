@@ -22,3 +22,7 @@ which = "8.0.5"
 absolute_paths = "warn"
 self_named_module_files = "deny"
 std_instead_of_core = "warn"
+
+[profile.dist]
+inherits = "release"
+lto = "thin"
